@@ -7,7 +7,7 @@ using Action = Unity.Behavior.Action;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "Stop Agent", story: "[Agent] stops", category: "Thief", id: "5a1c0e7d2b3f4a6c8d9e0f1a2b3c4d53")]
-public partial class StopAgentAction : Action
+public partial class StopAgent : Action
 {
     [SerializeReference] public BlackboardVariable<GameObject> Agent;
 
