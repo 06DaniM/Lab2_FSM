@@ -1855,6 +1855,7 @@ MonoBehaviour:
   - rid: 8887925507317564386
   - rid: 8887925507317564387
   - rid: 8887925507317564388
+  - rid: 8887925508518445514
   m_OriginalGraph: {fileID: 8357497678591679452, guid: 12d7aacb59463774aa3e0a64351c8c73, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -1925,6 +1926,17 @@ MonoBehaviour:
           m_Value1: 2780463314808978246
         Name: DoorPoint
         m_Value: {fileID: 110802355}
+    - rid: 8887925508518445514
+      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 16566619764529781652
+          m_Value1: 17409682329176800702
+        Name: Refuges
+        m_Value:
+        - {fileID: 1565677598}
+        - {fileID: 2000398340}
+        - {fileID: 99697339}
 --- !u!1 &2000398340
 GameObject:
   m_ObjectHideFlags: 0
