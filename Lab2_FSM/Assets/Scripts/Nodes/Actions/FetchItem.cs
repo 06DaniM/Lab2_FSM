@@ -18,22 +18,17 @@ public partial class FetchItem : Action
     [SerializeReference] public BlackboardVariable<GameObject> Treasure;
 
     NavMeshAgent nav;
-    ThiefInventory inventory;
-    Collectible collectible;
 
     protected override Status OnStart()
     {
-        if (Item.Value == null) return Status.Failure;
-        collectible = Item.Value.GetComponent<Collectible>();
-        if (collectible == null) return Status.Failure;
-        if (collectible.IsCollected) return Status.Success;
-        if (!collectible.CanBeCollected) return Status.Failure;
+        if (Agent.Value == null || Item.Value == null) return Status.Failure;
 
         nav = Agent.Value.GetComponent<NavMeshAgent>();
-        inventory = Agent.Value.GetComponent<ThiefInventory>();
+        if (nav == null) return Status.Failure;
+
         nav.speed = Speed.Value;
         nav.isStopped = false;
-        nav.SetDestination(Item.Value.transform.position);
+        if (!nav.SetDestination(Item.Value.transform.position)) return Status.Failure;
         return Status.Running;
     }
 
@@ -47,7 +42,10 @@ public partial class FetchItem : Action
 
         float d = ThiefUtils.FlatDistance(Agent.Value.transform.position, Item.Value.transform.position);
         if (d <= PickupDistance.Value)
-            return collectible.Collect(inventory) ? Status.Success : Status.Failure;
+        {
+            nav.ResetPath();
+            return Status.Success;
+        }
 
         return Status.Running;
     }

@@ -1,39 +1,31 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.AI;
 
-[RequireComponent(typeof(NavMeshObstacle))]
 public class Door : MonoBehaviour
 {
     public Transform hinge;
-    public Transform interactionPoint;
+    public GameObject doorBlocker;
     public float openAngle = 100f;
     public float openDuration = 1.5f;
 
-    public bool IsOpen { get; private set; }
-    public bool IsOpening { get; private set; }
-
-    NavMeshObstacle obstacle;
+    bool opened;
 
     void Awake()
     {
         if (hinge == null) hinge = transform;
-        obstacle = GetComponent<NavMeshObstacle>();
-        obstacle.carving = true;
-        obstacle.enabled = true;
     }
 
-    public bool CanBeOpenedBy(ThiefInventory inv) => inv != null && inv.HasKey && inv.HasTool;
-
-    public void BeginOpen()
+    void Update()
     {
-        if (IsOpen || IsOpening) return;
-        StartCoroutine(OpenRoutine());
+        if (!opened && doorBlocker != null && !doorBlocker.activeSelf)
+        {
+            opened = true;
+            StartCoroutine(OpenRoutine());
+        }
     }
 
     IEnumerator OpenRoutine()
     {
-        IsOpening = true;
         Quaternion from = hinge.localRotation;
         Quaternion to = from * Quaternion.Euler(0f, openAngle, 0f);
         for (float t = 0f; t < openDuration; t += Time.deltaTime)
@@ -42,8 +34,5 @@ public class Door : MonoBehaviour
             yield return null;
         }
         hinge.localRotation = to;
-        obstacle.enabled = false;
-        IsOpening = false;
-        IsOpen = true;
     }
 }
