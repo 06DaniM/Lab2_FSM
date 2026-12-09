@@ -11,6 +11,5 @@ public partial class PoliceIsNear : Condition
     [SerializeReference] public BlackboardVariable<float> ReturnDistance;
     [SerializeReference] public BlackboardVariable<GameObject> Treasure;
 
-    public override bool IsTrue()
-        => ThiefUtils.PoliceIsNear(Police.Value, Treasure.Value, ReturnDistance.Value);
+    public override bool IsTrue() => ThiefUtils.PoliceIsNear(Police.Value, Treasure.Value, ReturnDistance.Value);
 }
